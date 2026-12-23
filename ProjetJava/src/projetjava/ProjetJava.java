@@ -18,12 +18,12 @@ public class ProjetJava {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-       
+      
         Scanner sc = new Scanner(System.in);
         ArrayList<Double> notes = new ArrayList<>();
         System.out.println("=== Gestionnaire de notes ===");
 
-    
+      
         String choix = "";
         while (!choix.equals("0")) {
             System.out.println("\n1. Ajouter une note");
@@ -41,7 +41,7 @@ public class ProjetJava {
             } else if (choix.equals("2")) {
                 System.out.println(notes);
 
-          
+        
             } else if (choix.equals("3")) {
                 if (notes.isEmpty()) {
                     System.out.println("Aucune note.");
@@ -52,4 +52,16 @@ public class ProjetJava {
                     }
                     System.out.printf("Moyenne : %.2f%n", somme / notes.size());
                 }
-            }}}}
+
+          
+            } else if (choix.equals("4")) {
+                if (notes.isEmpty()) {
+                    System.out.println("Aucune note.");
+                } else {
+                    System.out.println("Meilleure : " + Collections.max(notes));
+                    System.out.println("Moins bonne : " + Collections.min(notes));
+                }
+            }
+        }
+    }
+}
