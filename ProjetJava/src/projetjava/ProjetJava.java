@@ -17,7 +17,7 @@ public class ProjetJava {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+   public static void main(String[] args) {
       
         Scanner sc = new Scanner(System.in);
         ArrayList<Double> notes = new ArrayList<>();
@@ -28,20 +28,30 @@ public class ProjetJava {
         while (!choix.equals("0")) {
             System.out.println("\n1. Ajouter une note");
             System.out.println("2. Afficher les notes");
-            System.out.println("3. Calculer la moyenne");        // commit 3
-            System.out.println("4. Meilleure et moins bonne");   // commit 4
+            System.out.println("3. Calculer la moyenne");        
+            System.out.println("4. Meilleure et moins bonne");   
             System.out.println("0. Quitter");
             System.out.print("Votre choix : ");
             choix = sc.nextLine();
 
             if (choix.equals("1")) {
                 System.out.print("Note : ");
-                notes.add(Double.parseDouble(sc.nextLine()));
+                
+                try {
+                    double note = Double.parseDouble(sc.nextLine().replace(",", "."));
+                    if (note >= 0 && note <= 20) {
+                        notes.add(note);
+                    } else {
+                        System.out.println("La note doit être entre 0 et 20.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Saisie invalide.");
+                }
 
             } else if (choix.equals("2")) {
                 System.out.println(notes);
 
-        
+            
             } else if (choix.equals("3")) {
                 if (notes.isEmpty()) {
                     System.out.println("Aucune note.");
@@ -53,7 +63,7 @@ public class ProjetJava {
                     System.out.printf("Moyenne : %.2f%n", somme / notes.size());
                 }
 
-          
+        
             } else if (choix.equals("4")) {
                 if (notes.isEmpty()) {
                     System.out.println("Aucune note.");
